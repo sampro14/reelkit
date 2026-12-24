@@ -1,0 +1,8 @@
+-r ../reel-maker/scripts/requirements.txt
+fastapi
+uvicorn
+python-multipart
+anthropic
+openai
+google-genai
+# litellm   # optional: REELKIT_PROVIDER=litellm
