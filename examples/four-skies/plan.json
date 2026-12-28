@@ -1,0 +1,9 @@
+{"title":"four skies","style":"cinematic",
+ "assets":[{"id":"dawn","file":"dawn.jpg"},{"id":"lake","file":"lake.jpg"},{"id":"dunes","file":"dunes.jpg"},{"id":"night","file":"night.jpg"}],
+ "shots":[
+  {"asset":"dawn","beats":5,"in":"fade","look":"cold","focus":[0.6,0.5],"focus_to":[0.5,0.5],"zoom":[1.6,1.02],"text":[{"t":"one day.","role":"small","y":0.3,"at":[0.15,0.85]}]},
+  {"asset":"dawn","beats":4,"hit":"big","text":[{"t":"wake"}]},
+  {"asset":"lake","beats":4,"in":"whip_up","hit":"small","look":"natural","text":[{"t":"breathe"}]},
+  {"asset":"dunes","beats":4,"in":"whip_left","hit":"small","look":"warm","text":[{"t":"wander"}]},
+  {"kind":"black","beats":1},
+  {"asset":"night","beats":8,"in":"zoom","hit":"big","look":"natural","zoom":[1.5,1.02],"text":[{"t":"rest","at":[0.2,1]}]}]}

@@ -1,9 +1,17 @@
 # Reelkit
 
-Photos and clips in, a finished vertical reel out. One engine, used two ways:
+[![CI](https://github.com/sampro14/reelkit/actions/workflows/ci.yml/badge.svg)](https://github.com/sampro14/reelkit/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/python-3.11%2B-blue)
+[![License: MIT](https://img.shields.io/badge/license-MIT-slategray)](LICENSE)
 
-- `reel-maker/`: a Claude skill. Claude looks at the pictures, writes the storyboard and checks the preview.
-- `app/`: a web app. People upload, edit the storyboard, and download the reel. Any LLM that reads images can write the storyboard: Claude, GPT, Gemini, a local model, or your own.
+**Photos and clips in, a finished vertical reel out, cut to music written for it.**
+
+<img src="docs/demo.gif" alt="A 13-second sample reel: four landscapes with large words that sit behind the skyline" width="270" />
+
+Any LLM that reads images can write the storyboard. The engine then does the camera moves, tucks words behind the skyline, and composes original music on the storyboard's own cuts. One engine, used two ways:
+
+- `app/`: a web app. People upload, edit the storyboard, and download the reel. Works with Claude, GPT, Gemini, a local model, or your own.
+- `reel-maker/`: the same engine packaged as a Claude skill.
 
 ```
 photos, clips -> inspect -> storyboard (JSON) -> preview -> render -> reel.mp4 + reel_silent.mp4
@@ -70,6 +78,14 @@ python -m reelkit sheet plan.json media
 python -m reelkit render plan.json media
 ```
 
+To rebuild the sample reel above, with no API key:
+
+```bash
+python -m reelkit render examples/four-skies/plan.json examples/four-skies/media -o four-skies.mp4
+```
+
+Its four pictures are drawn by code, not photographs, and its storyboard is written by hand.
+
 The storyboard format is in `reel-maker/references/storyboard.md`. The app's planner sends the LLM the same guide, so improving it improves both.
 
 ## Code map
@@ -88,3 +104,7 @@ The storyboard format is in `reel-maker/references/storyboard.md`. The app's pla
 ## Before opening it to the public
 
 It has no logins, payments or rate limits, and makes one reel at a time. Anyone with a reel's link can open it until it is deleted. Add accounts, a job queue with separate workers, object storage, abuse reporting for uploaded photos, and a privacy policy. Check the licence of the person-cutout model (`u2net_human_seg`, via rembg) for commercial use.
+
+## Licence
+
+[MIT](LICENSE). The bundled fonts are under the SIL Open Font License 1.1, see [their licence note](reel-maker/assets/fonts/LICENSE.txt).
